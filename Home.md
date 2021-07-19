@@ -1,3 +1,3 @@
 # Links
-* [Basic Usage](http://https://github.com/Hookyns/ts-reflection/wiki/basic_usage)
-* [Custom Generic Methods & Functions](http://https://github.com/Hookyns/ts-reflection/wiki/custom_generic_methods)
+* [Basic Usage](https://github.com/Hookyns/ts-reflection/wiki/Basic-Usage)
+* [Custom Generic Methods & Functions](https://github.com/Hookyns/ts-reflection/wiki/Custom-Generic-Methods-&-Functions)
