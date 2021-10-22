@@ -1,21 +1,31 @@
 # Basic Usage
 
 ```typescript
-import {getType, Type} from "tst-reflect";
+import { getType } from "tst-reflect";
 
-class Animal {
-	sayHi() {
-		return "";
-	}
+function printTypeProperties<TType>() {
+    const type = getType<TType>(); // <--- getting type of generic type in runtime :)
+    console.log(type.getProperties().map(prop => prop.name + ": " + prop.type.name).join("\n"));
 }
 
-class Dog extends Animal {
-	sayHi() {
-		return "Bark!";
-	}
+interface SomeType {
+    foo: string;
+    bar: number;
+    baz: Date;
 }
 
-const dogType = getType<Dog>();
-console.log(dogType.name); // "Dog"
-console.log(dogType.isAssignableTo(getType<Animal>())); // true
+class SomeImpl implements SomeType  {
+    foo: string;
+    bar: number;
+    baz: Date;
+}
+
+printTypeProperties<SomeType>();
+
+const interfaceType = getType<SomeType>();
+const classType = getType<SomeImpl>();
+
+if (classType.isAssignableTo(interfaceType)) { // true
+    console.log("Class SomeImpl implements SomeType interface.");
+}
 ```
