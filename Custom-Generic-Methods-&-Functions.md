@@ -37,7 +37,7 @@ For this cases there is JSDoc tag `@reflectGeneric` which force transformer to p
 
 ```typescript
 /**
- * @reflectGeneric
+ * @reflect
  */
 interface IFace {
     doSomethingWithType<TType>();
