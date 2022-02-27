@@ -33,7 +33,7 @@ foo.doSomethingWithType<Animal>(); // Will not work!
 ```
 
 Example will not work, because transformer is looking for usage of `getType<>()` inside called functions and methods but `doSomethingWithType` is called over the interface which has no implementation so there is no usage of `getType<>()`.
-For this cases there is JSDoc tag `@reflectGeneric` which force transformer to pass information about all generic types.
+For this cases there is JSDoc tag `@reflect` which force transformer to pass information about all generic types.
 
 ```typescript
 /**
