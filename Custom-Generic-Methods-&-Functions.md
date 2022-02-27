@@ -4,7 +4,7 @@ It is possible to declare any method and function and just use the generic `T` i
 
 ```typescript
 function printTypeFullName<TType>() {
-	console.log(getType<TType>().fullName);
+    console.log(getType<TType>().fullName);
 }
 
 class Animal {}
@@ -15,17 +15,20 @@ printTypeFullName<Animal>();
 But there are some limitations on abstract classes and interfaces.
 
 ```typescript
+import { getType } from 'tst-reflect';
+
 interface IFace {
     doSomethingWithType<TType>();
 }
 
-class Clss implement IFace {
+class Clss implements IFace {
     doSomethingWithType<TType>() {
         const type = getType<TType>();
+        console.log(getType<TType>().fullName);
     }
 }
 
-const foo: IFace = new Clss; // Clss as Iface
+const foo: IFace = new Clss(); // Clss as Iface
 
 class Animal {}
 
@@ -36,12 +39,12 @@ Example will not work, because transformer is looking for usage of `getType<>()`
 For this cases there is JSDoc tag `@reflect` which force transformer to pass information about all generic types.
 
 ```typescript
-/**
- * @reflect
- */
 interface IFace {
+    /**
+     * @reflect
+     */
     doSomethingWithType<TType>();
 }
 ```
 
-_Decorator would be nicer, but it is not generated on interfaces and abstract things by the TypeScript, because it does not exist on runtime._
+_Decorator would be nicer, but it is not generated on interfaces nor abstract things by the TypeScript, because it does not exist on runtime._
